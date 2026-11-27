@@ -1,0 +1,214 @@
+:root {
+  --ink: #181a1f;
+  --muted: #777b84;
+  --cream: #f8f7f3;
+  --yellow: #f6d66a;
+  --yellow-dark: #dfb92a;
+  --line: #e7e5df;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 84% 10%, rgba(246,214,106,.13), transparent 18rem),
+    linear-gradient(180deg, #fff 0, var(--cream) 100%);
+  font-family: "DM Sans", sans-serif;
+}
+
+.nav {
+  height: 76px;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(24,26,31,.07);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  text-decoration: none;
+  font-family: "Manrope", sans-serif;
+  font-size: 17px;
+  font-weight: 800;
+}
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--yellow);
+  font-size: 16px;
+}
+.github-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  background: rgba(255,255,255,.7);
+}
+.github-button svg { width: 17px; fill: currentColor; }
+
+.hero {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 74px 24px 56px;
+  text-align: center;
+}
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+  color: #696c74;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.eyebrow span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--yellow-dark);
+  box-shadow: 0 0 0 5px rgba(246,214,106,.24);
+}
+h1 {
+  margin: 0;
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(48px, 7vw, 76px);
+  line-height: .99;
+  letter-spacing: -.055em;
+}
+h1 em { color: #c99f19; font-style: normal; }
+.hero > p {
+  margin: 24px 0 34px;
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1.65;
+}
+
+.upload-zone {
+  min-height: 220px;
+  border: 1.5px dashed #d2cfc5;
+  border-radius: 20px;
+  background: rgba(255,255,255,.82);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: .2s ease;
+  box-shadow: 0 18px 50px rgba(42,39,28,.06);
+}
+.upload-zone:hover, .upload-zone.dragging {
+  transform: translateY(-2px);
+  border-color: #bda02d;
+  background: #fffef8;
+}
+.upload-zone input { display: none; }
+.upload-icon {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 12px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: #fff4bd;
+}
+.upload-icon svg { width: 24px; fill: none; stroke: #866b09; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.upload-zone strong { font-size: 17px; }
+.upload-zone span { margin-top: 5px; color: #858891; font-size: 15px; }
+.upload-zone u { color: #887014; text-underline-offset: 3px; }
+.upload-zone small { margin-top: 16px; color: #aaa9a3; }
+
+.workspace {
+  max-width: 1120px;
+  margin: 10px auto 80px;
+  padding: 32px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: rgba(255,255,255,.86);
+  box-shadow: 0 20px 60px rgba(42,39,28,.06);
+}
+.workspace-head { display: flex; align-items: end; justify-content: space-between; }
+.section-label { margin: 0 0 4px; color: #9a9a94; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
+.workspace h2 { margin: 0; font-family: "Manrope", sans-serif; }
+.actions { display: flex; gap: 10px; }
+.button {
+  height: 42px;
+  padding: 0 16px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  font: 700 14px "DM Sans", sans-serif;
+  cursor: pointer;
+}
+.button svg { width: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; vertical-align: -4px; margin-right: 5px; }
+.button.primary { border-color: var(--yellow); background: var(--yellow); }
+.button.secondary { background: #fff; }
+.button:disabled { opacity: .45; cursor: wait; }
+
+.controls {
+  display: grid;
+  grid-template-columns: 90px 1fr 90px 1fr 90px 1fr;
+  gap: 12px;
+  align-items: center;
+  margin: 24px 0;
+  padding: 16px;
+  border-radius: 14px;
+  background: #f7f6f1;
+}
+.controls label { font-size: 13px; font-weight: 700; }
+.controls output { display: block; color: #9a7a10; font-size: 12px; }
+.controls input { width: 100%; accent-color: #d6b52c; }
+
+.gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.photo-card { overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
+.preview { position: relative; aspect-ratio: 4/3; background: #efeee8; overflow: hidden; }
+.preview img { width: 100%; height: 100%; object-fit: cover; }
+.card-foot { height: 58px; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.file-name { max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; font-weight: 700; }
+.card-actions { display: flex; gap: 6px; }
+.icon-button { width: 34px; height: 34px; border: 1px solid var(--line); border-radius: 8px; display: grid; place-items: center; background: #fff; cursor: pointer; color: #555861; }
+.icon-button:hover { background: #fff8d6; }
+.icon-button svg { width: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+footer {
+  max-width: 1120px;
+  height: 80px;
+  margin: 0 auto;
+  padding: 0 24px;
+  border-top: 1px solid rgba(24,26,31,.07);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #969891;
+  font-size: 13px;
+}
+footer span:first-child { color: #5f615e; font-weight: 700; }
+
+@media (max-width: 760px) {
+  .hero { padding-top: 52px; }
+  .hero > p br { display: none; }
+  .workspace { margin-inline: 16px; padding: 20px; }
+  .gallery { grid-template-columns: 1fr; }
+  .controls { grid-template-columns: 80px 1fr; }
+  .workspace-head { align-items: center; }
+  .actions .secondary { display: none; }
+  .github-button { font-size: 0; width: 38px; padding: 0; justify-content: center; }
+}

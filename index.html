@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#111827" />
+  <title>Photo Lighting Up</title>
+  <meta name="description" content="Enhance and download your photos instantly." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="#" aria-label="Photo Lighting Up home">
+      <span class="brand-mark">✦</span>
+      <span>Photo Lighting Up</span>
+    </a>
+    <a class="github-button" href="https://github.com/Best455/photo-lighting-up" target="_blank" rel="noreferrer" aria-label="View on GitHub">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.87c-2.78.61-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.6 9.6 0 0 1 12 7.03c.85 0 1.71.11 2.51.34 1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.86V21c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+      GitHub
+    </a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow"><span></span> AI-powered photo enhancement</div>
+      <h1>Let every photo<br /><em>find its light.</em></h1>
+      <p>Brighten, restore, and elevate multiple photos in seconds.<br />No sign-up. Everything stays in your browser.</p>
+
+      <label class="upload-zone" id="uploadZone" for="fileInput">
+        <input id="fileInput" type="file" accept="image/jpeg,image/png,image/webp" multiple />
+        <div class="upload-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/></svg>
+        </div>
+        <strong>Drop your photos here</strong>
+        <span>or <u>browse files</u></span>
+        <small>JPEG, PNG or WebP · Up to 20 images</small>
+      </label>
+    </section>
+
+    <section class="workspace" id="workspace" hidden>
+      <div class="workspace-head">
+        <div>
+          <p class="section-label">Your photos</p>
+          <h2 id="photoCount">0 photos</h2>
+        </div>
+        <div class="actions">
+          <button class="button secondary" id="addMoreButton" type="button">+ Add more</button>
+          <button class="button primary" id="downloadAllButton" type="button" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M5 21h14"/></svg>
+            Download all
+          </button>
+        </div>
+      </div>
+
+      <div class="controls">
+        <label>Brightness <output id="brightnessValue">115%</output></label>
+        <input id="brightness" type="range" min="80" max="150" value="115" />
+        <label>Contrast <output id="contrastValue">108%</output></label>
+        <input id="contrast" type="range" min="80" max="140" value="108" />
+        <label>Warmth <output id="warmthValue">5</output></label>
+        <input id="warmth" type="range" min="-20" max="20" value="5" />
+      </div>
+
+      <div class="gallery" id="gallery"></div>
+    </section>
+  </main>
+
+  <footer>
+    <span>✦ Photo Lighting Up</span>
+    <span>Private, fast, and free.</span>
+  </footer>
+
+  <canvas id="processingCanvas" hidden></canvas>
+</body>
+</html>
